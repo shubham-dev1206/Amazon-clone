@@ -1,0 +1,226 @@
+/* Modal Stylesheet */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: modal-fade-in 0.25s forwards ease-out;
+}
+
+.modal-overlay.hide {
+  opacity: 0;
+}
+
+.modal-container {
+  background-color: white;
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  position: relative;
+  overflow-y: auto;
+  transform: scale(0.9);
+  animation: modal-scale-up 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  padding: 30px;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 32px;
+  border: none;
+  background: transparent;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  z-index: 10;
+}
+
+.modal-close-btn:hover {
+  color: #333;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.modal-left-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fcfcfc;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #f0f0f0;
+}
+
+.modal-image-wrapper {
+  width: 100%;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-product-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.modal-product-image:hover {
+  transform: scale(1.05);
+}
+
+.modal-right-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-product-name {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  color: #0f1111;
+  line-height: 1.3;
+}
+
+.modal-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.modal-rating-stars {
+  width: 95px;
+}
+
+.modal-divider {
+  border: 0;
+  height: 1px;
+  background-color: #e7e7e7;
+  margin: 15px 0;
+}
+
+.modal-price-row {
+  font-size: 18px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price-label {
+  color: #565959;
+}
+
+.modal-product-price {
+  color: rgb(177, 39, 4);
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.modal-description-box {
+  margin-bottom: 20px;
+}
+
+.modal-description-box h4 {
+  margin: 0 0 8px 0;
+  font-size: 15px;
+  color: #0f1111;
+  font-weight: 700;
+}
+
+.modal-description-box p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.modal-extra-info a {
+  color: rgb(1, 124, 182);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.modal-extra-info a:hover {
+  text-decoration: underline;
+  color: rgb(196, 80, 0);
+}
+
+.modal-actions-box {
+  background-color: #f7f7f7;
+  border: 1px solid #e7e7e7;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 10px;
+}
+
+.modal-quantity-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.modal-quantity-select {
+  padding: 4px 10px;
+}
+
+.modal-add-btn {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 20px;
+}
+
+/* Animations */
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-scale-up {
+  from { transform: scale(0.9); }
+  to { transform: scale(1); }
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .modal-container {
+    padding: 20px;
+    margin: 15px;
+  }
+  
+  .modal-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .modal-image-wrapper {
+    height: 200px;
+  }
+
+  .modal-product-name {
+    font-size: 18px;
+  }
+}
